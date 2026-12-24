@@ -2,18 +2,60 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 알든 테마. 호두나무 글자, 안개 낀 청회색 면, 리넨 흰 바탕.
+   아래 색을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #f8f8f6; /* 리넨 */
+  --canvas-raised: #fdfdfc;
+  --canvas-overlay: #fdfdfc;
+  --surface-subtle: #eceeee;
+  --fill: #e1e6e8;
+  --fill-strong: #cfd8dc;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #33241b; /* 호두나무 */
+  --ink-soft: #55463c;
+  --ink-muted: #6b5f57;
+  --ink-subtle: #82776f;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #dcdfdf;
+  --line-strong: #a9b3b7;
+
+  --brand: #3f2b20;
+  --brand-foreground: #f8f8f6;
+  --brand-strong: #2a1b13;
+  --brand-ink: #33241b;
+  --brand-surface: #dce4e7; /* 옅은 안개 */
+
+  --fog: #b9c7cd; /* 안개 */
+  --fog-deep: #9fb1b9;
+  --walnut: #35241a; /* 짙은 면 */
+  --linen: #f8f8f6;
+
+  --display-font: var(--font-sans);
+  --text-scale: 1.04;
+  --tracking-scale: 0.6;
+  /* 사진, 단추, 칸이 모두 곧은 모서리다. */
+  --radius: 0px;
+  --card-radius: 0px;
+  --sheet-radius: 0px;
+  --pill-radius: 0px;
+}
+
+@theme inline {
+  /* 로고 글자와 시각, 분에만 쓰는 세리프. 한글은 프리텐다드로 넘어간다. */
+  --font-serif: "Cormorant Variable", var(--font-sans);
+  --color-fog: var(--fog);
+  --color-fog-deep: var(--fog-deep);
+  --color-walnut: var(--walnut);
+  --color-linen: var(--linen);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +65,69 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* 시각을 쓰는 세리프 숫자. 줄마다 높이와 폭이 같다. */
+  .numeral {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-feature-settings: "lnum", "tnum";
+    letter-spacing: -0.01em;
+  }
+  /* 첫 화면: 오후의 빛이 들듯 사진이 밝아지고, 시각이 위에서부터 하나씩 나온다. */
+  .daylight {
+    animation: daylight 1.8s cubic-bezier(0.3, 0, 0.1, 1) both;
+  }
+  .settle {
+    animation: settle 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--order, 0) * 45ms);
+  }
+  /* 진료 시간만큼 왼쪽에서 자라는 띠 */
+  .stretch {
+    animation: stretch 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .daylight,
+    .settle,
+    .stretch {
+      animation-duration: 1ms;
+      animation-delay: 0ms;
+    }
+  }
+}
+
+@keyframes daylight {
+  from {
+    filter: brightness(0.62) saturate(0.8);
+  }
+  to {
+    filter: none;
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes stretch {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
   }
 }
