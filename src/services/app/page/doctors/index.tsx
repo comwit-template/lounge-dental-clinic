@@ -17,18 +17,18 @@ export default function Doctors() {
       <h1 className={cn(container, pageTitle)}>의료진</h1>
       <div className={cn(container, 'mt-7 md:mt-14')}>
         {doctors.map((doctor, index) => (
-          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-14 gap-x-10 gap-y-6 border-t border-border py-8 lg:scroll-mt-18 lg:gap-x-14', hasDoctorPhotoSlot(doctor) && 'md:grid-cols-[5fr_7fr] md:py-14', doctor.career.length > 0 && (hasDoctorPhotoSlot(doctor) ? 'lg:grid-cols-[5fr_4fr_3fr]' : 'md:grid-cols-2'))}>
-            <DoctorPhoto doctor={doctor} eager={index === 0} sizes="(min-width: 768px) 42vw, 100vw" className="-mx-5 aspect-[4/5] w-[calc(100%+2.5rem)] max-w-none sm:mx-0 sm:w-full md:max-lg:row-span-2" />
+          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-14 gap-x-4 gap-y-6 border-t border-border py-8 md:gap-x-10 lg:scroll-mt-18 lg:gap-x-14', hasDoctorPhotoSlot(doctor) && 'grid-cols-[min(36vw,11rem)_minmax(0,1fr)] md:grid-cols-[5fr_7fr] md:py-14', doctor.career.length > 0 && (hasDoctorPhotoSlot(doctor) ? 'lg:grid-cols-[5fr_4fr_3fr]' : 'md:grid-cols-2'))}>
+            <DoctorPhoto doctor={doctor} eager={index === 0} sizes="(min-width: 768px) 42vw, min(36vw, 11rem)" className="aspect-[4/5] w-full self-start md:max-lg:row-span-2" />
             <div className="flex flex-col">
               {doctor.role ? <p className="text-label text-muted-foreground">{doctor.role}</p> : null}
               <h2 className="mt-1 text-[2rem] leading-tight font-medium tracking-[-0.03em] md:text-[2.75rem]">{doctor.name}</h2>
               {doctor.line ? <p className="mt-3 text-title-md font-normal text-pretty">{doctor.line}</p> : null}
               {doctor.intro ? <p className="mt-4 text-body text-pretty text-soft-foreground">{doctor.intro}</p> : null}
               <p className="mt-3 text-body text-soft-foreground">{info.treatments.filter(({ id }) => doctor.treatmentIds.includes(id)).map(({ name }) => name).join(' · ')}</p>
-              <Button asChild className="mt-5 h-12 self-start px-7 text-body font-medium"><Link href={`/reserve?doctor=${doctor.slug}`}>{doctor.name} 진료 선택</Link></Button>
+              <Button asChild className="mt-5 min-h-12 self-start px-3 text-body font-medium max-md:max-w-full max-md:whitespace-normal md:h-12 md:px-7"><Link href={`/reserve?doctor=${doctor.slug}`}>{doctor.name} 진료 선택</Link></Button>
             </div>
             {doctor.career.length ? (
-              <ul className="self-start border-t border-border text-label text-soft-foreground">
+              <ul className="self-start border-t border-border text-label text-soft-foreground max-md:col-span-full">
                 {doctor.career.map((line) => <li key={line} className="border-b border-border py-3">{line}</li>)}
               </ul>
             ) : null}
