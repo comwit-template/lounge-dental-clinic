@@ -5,7 +5,7 @@ import { clock, WEEKDAYS, weekday, workSpans, type Day } from '@/lib/booking'
 import { Button } from '@/lib/components/ui/button'
 import { weekRates, type Clinic, type Doctor } from '@/lib/clinic'
 import { cn } from '@/lib/utils'
-import { container, pageTitle, Photo, sectionTitle } from '@/services/app/_components'
+import { container, pageTitle, DoctorPhoto, hasDoctorPhotoSlot, sectionTitle } from '@/services/app/_components'
 import { useClinic } from '@/services/app/state/clinic'
 
 export default function Doctors() {
@@ -17,8 +17,8 @@ export default function Doctors() {
       <h1 className={cn(container, pageTitle)}>의료진</h1>
       <div className={cn(container, 'mt-7 md:mt-14')}>
         {doctors.map((doctor, index) => (
-          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-14 gap-x-10 gap-y-6 border-t border-border py-8 lg:scroll-mt-18 lg:gap-x-14', doctor.photo && 'md:grid-cols-[5fr_7fr] md:py-14', doctor.career.length > 0 && (doctor.photo ? 'lg:grid-cols-[5fr_4fr_3fr]' : 'md:grid-cols-2'))}>
-            {doctor.photo ? <Photo image={doctor.photo} alt={`${doctor.name} ${doctor.role}`} eager={index === 0} sizes="(min-width: 768px) 42vw, 100vw" className="-mx-5 aspect-[4/5] w-[calc(100%+2.5rem)] max-w-none sm:mx-0 sm:w-full md:max-lg:row-span-2" /> : null}
+          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-14 gap-x-10 gap-y-6 border-t border-border py-8 lg:scroll-mt-18 lg:gap-x-14', hasDoctorPhotoSlot(doctor) && 'md:grid-cols-[5fr_7fr] md:py-14', doctor.career.length > 0 && (hasDoctorPhotoSlot(doctor) ? 'lg:grid-cols-[5fr_4fr_3fr]' : 'md:grid-cols-2'))}>
+            <DoctorPhoto doctor={doctor} eager={index === 0} sizes="(min-width: 768px) 42vw, 100vw" className="-mx-5 aspect-[4/5] w-[calc(100%+2.5rem)] max-w-none sm:mx-0 sm:w-full md:max-lg:row-span-2" />
             <div className="flex flex-col">
               {doctor.role ? <p className="text-label text-muted-foreground">{doctor.role}</p> : null}
               <h2 className="mt-1 text-[2rem] leading-tight font-medium tracking-[-0.03em] md:text-[2.75rem]">{doctor.name}</h2>

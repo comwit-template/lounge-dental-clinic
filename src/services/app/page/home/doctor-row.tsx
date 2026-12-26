@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { quickWorkDays, type Clinic, type Doctor } from '@/lib/clinic'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
-import { container, Photo, sectionTitle, textLink } from '@/services/app/_components'
+import { container, DoctorPhoto, sectionTitle, textLink } from '@/services/app/_components'
 
 /** 의사마다 점심과 퇴근 후에 있는 요일을 사진 아래에 적는다. */
 export function DoctorRow({ clinic, doctors }: { clinic: Clinic; doctors: Doctor[] }) {
@@ -19,7 +19,7 @@ export function DoctorRow({ clinic, doctors }: { clinic: Clinic; doctors: Doctor
         {doctors.map((doctor) => (
           <li key={doctor.id} className="w-[74vw] shrink-0 snap-start sm:w-[22rem] md:w-auto">
             <Link href={`/doctors#${doctor.slug}`} className={cn('group block', focusRing)}>
-              {doctor.photo ? <Photo image={doctor.photo} alt={`${doctor.name} ${doctor.role}`} sizes="(min-width: 768px) 33vw, 74vw" className="aspect-[4/5] w-full" /> : null}
+              <DoctorPhoto doctor={doctor} sizes="(min-width: 768px) 33vw, 74vw" className="aspect-[4/5] w-full" />
               <span className="mt-4 flex items-baseline gap-2"><span className="text-title-lg font-medium group-hover:underline group-hover:decoration-1 group-hover:underline-offset-[7px]">{doctor.name}</span>{doctor.role ? <span className="text-label text-muted-foreground">{doctor.role}</span> : null}</span>
               <span className="mt-3 block border-t border-border text-label">
                 {clinic.booking.quick.map((window) => (

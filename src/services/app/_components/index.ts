@@ -1,5 +1,6 @@
 export { VisitCalendar } from './visit-calendar'
 export { PageBones } from './bones'
+export { DoctorPhoto, hasDoctorPhotoSlot } from './doctor-photo'
 export { Photo } from './photo'
 export { Picture } from './picture'
 export { useVisits } from './use-visits'
