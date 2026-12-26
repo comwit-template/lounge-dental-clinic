@@ -17,15 +17,15 @@ export default function Doctors() {
       <h1 className={cn(container, pageTitle)}>의료진</h1>
       <div className={cn(container, 'mt-7 md:mt-14')}>
         {doctors.map((doctor, index) => (
-          <section key={doctor.id} id={doctor.slug} className="grid scroll-mt-14 gap-x-10 gap-y-6 border-border pb-16 md:grid-cols-[5fr_7fr] md:border-t md:py-14 lg:scroll-mt-18 lg:grid-cols-[5fr_4fr_3fr] lg:gap-x-14">
-            <Photo image={doctor.photo} alt={`${doctor.name} ${doctor.role}`} eager={index === 0} sizes="(min-width: 768px) 42vw, 100vw" className="-mx-5 aspect-[4/5] w-[calc(100%+2.5rem)] max-w-none sm:mx-0 sm:w-full md:max-lg:row-span-2" />
+          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-14 gap-x-10 gap-y-6 border-t border-border py-8 lg:scroll-mt-18 lg:gap-x-14', doctor.photo && 'md:grid-cols-[5fr_7fr] md:py-14', doctor.career.length > 0 && (doctor.photo ? 'lg:grid-cols-[5fr_4fr_3fr]' : 'md:grid-cols-2'))}>
+            {doctor.photo ? <Photo image={doctor.photo} alt={`${doctor.name} ${doctor.role}`} eager={index === 0} sizes="(min-width: 768px) 42vw, 100vw" className="-mx-5 aspect-[4/5] w-[calc(100%+2.5rem)] max-w-none sm:mx-0 sm:w-full md:max-lg:row-span-2" /> : null}
             <div className="flex flex-col">
-              <p className="text-label text-muted-foreground">{doctor.role}</p>
+              {doctor.role ? <p className="text-label text-muted-foreground">{doctor.role}</p> : null}
               <h2 className="mt-1 text-[2rem] leading-tight font-medium tracking-[-0.03em] md:text-[2.75rem]">{doctor.name}</h2>
-              <p className="mt-3 text-title-md font-normal text-pretty">{doctor.line}</p>
-              <p className="mt-4 text-body text-pretty text-soft-foreground">{doctor.intro}</p>
-              <p className="mt-6 text-label text-muted-foreground lg:mt-auto">{info.treatments.filter(({ id }) => doctor.treatmentIds.includes(id)).map(({ name }) => name).join(' · ')}</p>
-              <Button asChild className="mt-5 h-12 self-start px-7 text-body font-medium"><Link href={`/reserve?doctor=${doctor.slug}`}>{doctor.name} 예약</Link></Button>
+              {doctor.line ? <p className="mt-3 text-title-md font-normal text-pretty">{doctor.line}</p> : null}
+              {doctor.intro ? <p className="mt-4 text-body text-pretty text-soft-foreground">{doctor.intro}</p> : null}
+              <p className="mt-3 text-body text-soft-foreground">{info.treatments.filter(({ id }) => doctor.treatmentIds.includes(id)).map(({ name }) => name).join(' · ')}</p>
+              <Button asChild className="mt-5 h-12 self-start px-7 text-body font-medium"><Link href={`/reserve?doctor=${doctor.slug}`}>{doctor.name} 진료 선택</Link></Button>
             </div>
             {doctor.career.length ? (
               <ul className="self-start border-t border-border text-label text-soft-foreground">
@@ -53,7 +53,7 @@ function Timetable({ clinic, doctors }: { clinic: Clinic; doctors: Doctor[] }) {
           <table className="w-full min-w-[47rem] border-t border-input tabular-nums">
             <thead>
               <tr className="border-b border-input text-label">
-                <th scope="col" className="sticky left-0 z-raised w-24 bg-primary-surface py-3 text-left font-normal text-soft-foreground">의사</th>
+                <th scope="col" className="sticky left-0 z-raised w-24 bg-primary-surface py-3 text-left font-normal text-soft-foreground">담당</th>
                 {week.map((day) => <th key={day} scope="col" className="py-3 text-left font-normal text-soft-foreground">{WEEKDAYS[weekday(day)]}</th>)}
               </tr>
             </thead>

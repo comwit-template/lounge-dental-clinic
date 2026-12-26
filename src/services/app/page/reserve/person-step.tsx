@@ -8,6 +8,7 @@ import { Label } from '@/lib/components/ui/label'
 import { TextField } from '@/lib/components/ui/text-field'
 import { Textarea } from '@/lib/components/ui/textarea'
 import type { Question } from '@/lib/clinic'
+import { sampleSite } from '@/lib/site-mode'
 import { pageTitle } from '@/services/app/_components'
 
 export type Person = { name: string; phone: string; memo: string; answers: Record<string, string>; agreed: boolean; sensitiveAgreed: boolean }
@@ -18,17 +19,18 @@ export function PersonStep({ person, questions, errors, onChange }: { person: Pe
   const answer = (id: string, value: string) => onChange({ answers: { ...person.answers, [id]: value } })
   return (
     <>
-      <h1 className={pageTitle}>누가 오시나요?</h1>
+      <h1 className={pageTitle}>예약자 정보</h1>
+      {sampleSite ? <p className="mt-4 bg-primary-surface px-4 py-3 text-label text-pretty">이 브라우저에만 저장하며 병원에 전송하지 않습니다. 실제 이름, 전화번호, 건강 정보는 입력하지 마세요.</p> : null}
       <div className="mt-8 max-w-xl space-y-7">
         <div className="grid gap-5 sm:grid-cols-2">
           <div id="person-name">
             <TextField label="이름" required error={errors.name}>
-              <Input value={person.name} maxLength={20} autoComplete="name" onChange={(event) => onChange({ name: event.target.value })} className="h-13 bg-card text-body" />
+              <Input value={person.name} maxLength={20} autoComplete={sampleSite ? 'off' : 'name'} onChange={(event) => onChange({ name: event.target.value })} className="h-13 bg-card text-body" />
             </TextField>
           </div>
           <div id="person-phone">
             <TextField label="전화번호" required error={errors.phone}>
-              <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="010-0000-0000" value={person.phone} onChange={(event) => onChange({ phone: formatPhone(event.target.value) })} className="h-13 bg-card text-body tabular-nums" />
+              <Input type="tel" inputMode="tel" autoComplete={sampleSite ? 'off' : 'tel'} placeholder="010-0000-0000" value={person.phone} onChange={(event) => onChange({ phone: formatPhone(event.target.value) })} className="h-13 bg-card text-body tabular-nums" />
             </TextField>
           </div>
         </div>
@@ -56,12 +58,12 @@ export function PersonStep({ person, questions, errors, onChange }: { person: Pe
           )}
           {errors.answers ? <p role="alert" className="text-label text-destructive">{errors.answers}</p> : null}
         </div>
-        <TextField label="미리 하고 싶은 말" helperText="언제부터 어디가 불편했는지 적어 주시면 미리 보고 준비해요.">
+        <TextField label="진료 전 전달 사항 (선택)" helperText={sampleSite ? undefined : '불편한 부위와 증상이 시작된 시기를 적어 주세요.'}>
           <Textarea value={person.memo} maxLength={300} onChange={(event) => onChange({ memo: event.target.value })} className="min-h-24 bg-card text-body" />
         </TextField>
         <div className="space-y-5 border-t border-border pt-6">
-          <Agree id="agreed" on={person.agreed} error={errors.agreed} onChange={(agreed) => onChange({ agreed })} title="개인정보 수집과 이용에 동의해요" text="이름과 전화번호를 예약을 확인하고 안내하는 데 쓰고, 진료를 마친 뒤 1년이 지나면 지워요. 동의하지 않으면 신청할 수 없어요." />
-          <Agree id="sensitiveAgreed" on={person.sensitiveAgreed} error={errors.sensitiveAgreed} onChange={(sensitiveAgreed) => onChange({ sensitiveAgreed })} title="건강 정보를 쓰는 데 동의해요" text="고른 진료와 드시는 약, 적어 주신 증상을 진료를 준비하는 데만 쓰고 같은 때에 지워요. 동의하지 않으면 전화로 예약해 주세요." />
+          <Agree id="agreed" on={person.agreed} error={errors.agreed} onChange={(agreed) => onChange({ agreed })} title="개인정보 수집·이용 동의 (필수)" text={sampleSite ? '이름과 전화번호는 이 브라우저에서 저장한 내역을 확인할 때 사용합니다.' : '예약 확인과 안내에 이름과 전화번호를 사용하고 진료를 마친 날부터 1년 후에 삭제합니다. 동의하지 않으면 온라인으로 신청할 수 없습니다.'} />
+          <Agree id="sensitiveAgreed" on={person.sensitiveAgreed} error={errors.sensitiveAgreed} onChange={(sensitiveAgreed) => onChange({ sensitiveAgreed })} title="건강 정보 수집·이용 동의 (필수)" text={sampleSite ? '선택한 진료와 입력한 내용은 이 브라우저에만 남습니다. 가상의 정보만 입력해 주세요.' : '선택한 진료와 복용약, 증상은 진료 준비에만 사용하고 진료를 마친 날부터 1년 후에 삭제합니다. 동의하지 않으면 전화로 예약해 주세요.'} />
         </div>
       </div>
     </>

@@ -16,6 +16,12 @@ describe('견본', () => {
     for (const { slug, ...doctor } of doctors) expect(doctorSchema.safeParse(doctor).error, slug).toBeUndefined()
     for (const { id, ...question } of questions) expect(questionSchema.safeParse(question).error, id).toBeUndefined()
   })
+  it('견본은 시간표만 제공하고 의료진 사진과 약력은 등록한 경우에만 사용한다', () => {
+    for (const doctor of doctors) expect(doctor).toMatchObject({ photo: null, role: '', line: '', intro: '', career: [] })
+    expect(sampleFiles().some((file) => file.includes('/doctor-'))).toBe(false)
+    const photo = clinic.treatments[0].image
+    expect(doctorSchema.parse({ ...doctors[0], photo }).photo).toEqual(photo)
+  })
   it('쓰는 사진이 모두 있다', () => {
     expect(sampleFiles().filter((file) => !existsSync(`public${file}`))).toEqual([])
   })
@@ -144,7 +150,7 @@ describe('견본 예약', () => {
     }
     const made = await sampleBooking.create(input)
     expect(made).toMatchObject({ doctorName: doctor.name, treatment: treatment.name, status: 'requested', phone: '010-0000-0000', minutes: treatment.minutes })
-    await expect(sampleBooking.create(input)).rejects.toThrow('방금 찬')
+    await expect(sampleBooking.create(input)).rejects.toThrow('방금 예약이 마감')
     // 진료와 정리 시간이 끝나는 시각까지 그 의사의 칸이 찬다.
     const sheet = (await sampleBooking.calendar()).doctors[doctor.id].find(({ day }) => day === before.day)!
     const until = start + treatment.minutes + info.booking.buffer
@@ -163,7 +169,7 @@ describe('견본 예약', () => {
       answers: {}, agreed: true as const, sensitiveAgreed: true as const,
     }
     await expect(sampleBooking.create({ ...input, treatmentId: other.id, minutes: other.minutes })).rejects.toThrow('받지 않는 진료')
-    await expect(sampleBooking.create({ ...input, minutes: 10 })).rejects.toThrow('시간이 바뀌었어요')
+    await expect(sampleBooking.create({ ...input, minutes: 10 })).rejects.toThrow('시간이 바뀌었습니다')
     await expect(sampleBooking.create({ ...input, sensitiveAgreed: false as true })).rejects.toThrow('건강 정보')
   })
   it('아무 데도 요청을 보내지 않는다', async () => {

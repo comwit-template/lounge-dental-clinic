@@ -61,7 +61,7 @@ export function BookingSection({ booking, onChange }: { booking: Clinic['booking
   return (
     <AdminSection title="예약 받기">
       <div className="grid gap-4 sm:grid-cols-2">
-        <NumberInput label="시각 간격" unit="분" value={booking.step} helperText="30이면 10:00, 10:30, 11:00으로 보여요." onChange={(step) => onChange({ step })} />
+        <NumberInput label="예약 시간 간격" unit="분" value={booking.step} helperText="30이면 10:00, 10:30, 11:00으로 보여요." onChange={(step) => onChange({ step })} />
         <NumberInput label="진료 뒤 정리 시간" unit="분" value={booking.buffer} helperText="이만큼 비운 뒤 다음 예약을 받아요." onChange={(buffer) => onChange({ buffer })} />
         <NumberInput label="적어도 몇 분 뒤부터" unit="분" value={booking.lead} helperText="60이면 지금부터 한 시간 뒤부터 받아요." onChange={(lead) => onChange({ lead })} />
         <NumberInput label="몇 달 뒤까지" unit="달" value={booking.months} onChange={(months) => onChange({ months })} />
@@ -73,7 +73,7 @@ export function BookingSection({ booking, onChange }: { booking: Clinic['booking
 /** 첫 화면과 예약 맨 앞에 먼저 보이는 시간대 */
 export function QuickSection({ booking, onChange }: { booking: Clinic['booking']; onChange(change: Partial<Clinic['booking']>): void }) {
   return (
-    <AdminSection title="먼저 보여 줄 시간대" description="이 사이에 비어 있는 시각을 첫 화면에 보여 줘요. 진료 시간 밖이면 나오지 않으니 위의 진료 시간도 함께 맞춰 주세요.">
+    <AdminSection title="먼저 보여 줄 시간대" description="진료 시간 안에서 예약 가능한 시간만 첫 화면에 표시합니다.">
       <RowsEditor rows={booking.quick} noun="시간대" blank={() => ({ name: '', from: 600, to: 720 })} onChange={(quick) => onChange({ quick })}>
         {(row, change) => (
           <>

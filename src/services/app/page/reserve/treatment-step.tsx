@@ -21,8 +21,8 @@ export function TreatmentStep({ clinic, draft: { held, fits, treatment: picked, 
             <span className="text-body text-soft-foreground">{dayLabel(held.day)}</span>
           </p>
         ) : null}
-        <h1 className={pageTitle}>어떤 진료를 볼까요?</h1>
-        <p className="mt-3 text-label text-pretty text-muted-foreground">고르기 어려우면 {clinic.treatments[0].name}을 골라 주세요. 만나서 함께 정해요.</p>
+        <h1 className={pageTitle}>어떤 진료가 필요하신가요?</h1>
+        <p className="mt-3 text-label text-pretty text-muted-foreground">{held ? '진료 시간은 예상치이며 첫 방문에는 더 걸릴 수 있습니다.' : '진료를 선택하면 담당 의료진과 예약 가능한 시간을 확인할 수 있습니다.'}</p>
       </div>
       <ul className="mt-6 border-t border-border md:mt-9 lg:mt-2">
         {clinic.treatments.map((treatment) => {
@@ -44,11 +44,11 @@ export function TreatmentStep({ clinic, draft: { held, fits, treatment: picked, 
                 </span>
                 <span className="shrink-0 text-right md:pr-5">
                   {held && !fit ? (
-                    <span className="block max-w-20 text-caption font-normal text-muted-foreground md:max-w-none">다른 시각 고르기</span>
+                    <span className="block max-w-20 text-caption font-normal text-muted-foreground md:max-w-none">다른 시간 선택</span>
                   ) : (
                     <>
                       <span className="block text-label font-normal tabular-nums">{treatment.minutes}분</span>
-                      {held ? <span className="block text-caption font-normal text-muted-foreground tabular-nums">{clock(held.start + treatment.minutes)}에 끝나요</span> : null}
+                      {held ? <span className="block text-caption font-normal text-muted-foreground tabular-nums">{clock(held.start + treatment.minutes)} 종료 예상</span> : null}
                     </>
                   )}
                 </span>

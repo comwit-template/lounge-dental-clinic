@@ -20,16 +20,16 @@ export function Hero({ clinic, doctors }: { clinic: Clinic; doctors: Doctor[] })
             mobileImage={mobileImage}
             alt=""
             eager
-            className="daylight aspect-[4/5] max-h-[max(21rem,64svh)] w-full object-bottom md:aspect-[3/2] md:max-h-none"
+            className="daylight aspect-[4/5] max-h-[max(16rem,45svh)] w-full object-bottom md:aspect-[3/2] md:max-h-none"
           />
-          <p aria-hidden="true" className={cn(wordmark, 'absolute top-[11.5%] left-5 [@media(max-height:560px)]:max-md:top-6 text-[2rem] text-linen sm:left-10 md:top-[17%] md:text-[4.1cqw] lg:left-12')}>{clinic.name}</p>
+          <p aria-hidden="true" className={cn(wordmark, 'absolute top-[11.5%] left-5 [@media(max-height:560px)]:max-md:top-3 [@media(max-height:560px)]:max-md:text-[1.25rem] text-[2rem] text-linen sm:left-10 md:top-[17%] md:text-[4.1cqw] lg:left-12')}>{clinic.name}</p>
         </div>
-        <div className="max-md:absolute max-md:inset-x-0 max-md:bottom-0 max-md:px-5 max-md:pb-5 md:flex md:flex-1 md:items-end md:justify-between md:gap-10 md:px-10 md:py-9 lg:px-12 lg:py-10">
+        <div className="max-md:absolute max-md:inset-x-0 max-md:bottom-0 max-md:px-5 max-md:pb-5 [@media(max-height:560px)]:max-md:pb-2 md:flex md:flex-1 md:items-end md:justify-between md:gap-10 md:px-10 md:py-9 lg:px-12 lg:py-10">
           <h1 className="text-[1.625rem] leading-[1.35] font-medium tracking-[-0.035em] whitespace-pre-line md:text-[clamp(2rem,2.9vw,3.25rem)] md:leading-[1.28]">
             <span className="sr-only">{clinic.koreanName}. </span>
             {title}
           </h1>
-          {text ? <p className="max-w-[17.5rem] text-body-sm text-pretty text-soft-foreground max-md:hidden">{text}</p> : null}
+          {text ? <p className="max-w-[18rem] text-body-sm text-pretty text-soft-foreground max-md:hidden">{text}</p> : null}
         </div>
       </div>
       <QuickTimes clinic={clinic} doctors={doctors} />

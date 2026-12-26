@@ -21,7 +21,7 @@ export function LengthChart({ clinic: { treatments, booking } }: { clinic: Clini
     <section className={cn(container, 'grid gap-10 pt-20 md:pt-36 lg:grid-cols-[4fr_8fr] lg:gap-16')}>
       <div className="flex flex-col">
         <h2 className={sectionTitle}>{hourName(from)}에 오시면<br />언제 끝날까요?</h2>
-        <p className="mt-3 max-w-xs text-body text-pretty text-soft-foreground">진료마다 걸리는 시간이에요. 처음 오시면 조금 더 걸릴 수 있어요.</p>
+        <p className="mt-3 max-w-xs text-body text-pretty text-soft-foreground">진료별 예상 소요 시간입니다. 첫 방문에는 시간이 더 걸릴 수 있습니다.</p>
         <div className="mt-auto pt-10 max-lg:hidden">
           <div className="relative aspect-[4/5] w-full max-w-[19rem] overflow-hidden">
             {treatments.map(({ id, image }) => (

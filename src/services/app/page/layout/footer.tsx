@@ -25,7 +25,7 @@ export function Footer({ clinic }: { clinic: Clinic }) {
           <address className="space-y-1.5 text-label not-italic">
             <p className="mb-3 text-body font-medium">{clinic.koreanName}</p>
             <p>{location.address}</p>
-            <p><a href={`tel:${contact.phone}`} className="tabular-nums underline-offset-4 hover:underline">{contact.phone}</a></p>
+            {!sampleSite && contact.phone && <p><a href={`tel:${contact.phone}`} className="tabular-nums underline-offset-4 hover:underline">{contact.phone}</a></p>}
             {contact.email ? <p>{contact.email}</p> : null}
             {facts.length ? <p>{facts.join(' · ')}</p> : null}
           </address>
@@ -36,7 +36,6 @@ export function Footer({ clinic }: { clinic: Clinic }) {
               ))}
             </ul>
           </nav>
-          {sampleSite ? <p className="text-caption text-foreground/80 md:col-span-2">견본 사이트예요. 병원과 의료진, 예약 현황은 가상이고 사진은 AI로 만들었어요.</p> : null}
         </div>
       </div>
     </footer>

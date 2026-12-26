@@ -31,7 +31,7 @@ export default function Treatments() {
           <div className={cn(container, 'grid gap-7 py-14 md:grid-cols-[4fr_8fr] md:gap-16 md:py-24')}>
             <div>
               <h2 className={sectionTitle}>비급여 진료비용</h2>
-              <p className="mt-3 max-w-sm text-body text-pretty text-soft-foreground">건강보험이 되지 않는 진료의 비용이에요. 재료와 개수에 따라 달라지면 상담할 때 먼저 말씀드려요.</p>
+              <p className="mt-3 max-w-sm text-body text-pretty text-soft-foreground">건강보험 적용 대상이 아닌 항목입니다. 재료와 수량에 따라 비용이 달라지는 경우 상담 시 안내합니다.</p>
             </div>
             <dl className="border-t border-input">
               {info.fees.map(({ name, price }) => (
@@ -63,10 +63,10 @@ function TreatmentRow({ treatment, doctors }: { treatment: Treatment; doctors: D
               <li key={step} className="flex items-baseline gap-5 border-b border-border py-3 text-body"><span className="numeral w-4 text-title-lg leading-none text-muted-foreground">{index + 1}</span>{step}</li>
             ))}
           </ol>
-          <h3 className="mt-6 text-label font-medium">미리 알아 두세요</h3>
+          <h3 className="mt-6 text-label font-medium">주의사항</h3>
           <p className="mt-1 text-body-sm text-pretty text-soft-foreground">{treatment.caution}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-auto md:pt-8">
-            <Button asChild className="h-12 px-7 text-body font-medium"><Link href={`/reserve?treatment=${treatment.id}`}>시각 고르기</Link></Button>
+            <Button asChild className="h-12 px-7 text-body font-medium"><Link href={`/reserve?treatment=${treatment.id}`}>예약 시간 선택</Link></Button>
             {doctors.length ? <p className="text-label text-muted-foreground">{doctors.map(({ name }) => name).join(' · ')}</p> : null}
           </div>
         </div>

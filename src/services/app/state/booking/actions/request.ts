@@ -1,12 +1,13 @@
 import { action } from '@comwit/state'
 import { toast } from '@/lib/components/ui/toast'
+import { sampleSite } from '@/lib/site-mode'
 import { popup } from '@/lib/popup'
 import type { Booking, BookingInput } from '@/lib/clinic'
 import { bookingApi } from '../../source'
 import { booking } from '../model'
 import type { BookingActions } from '../types'
 
-const reason = (error: unknown) => (error instanceof Error ? error.message : '문제가 생겼어요. 다시 시도해 주세요.')
+const reason = (error: unknown) => (error instanceof Error ? error.message : '요청을 처리하지 못했습니다. 다시 시도해 주세요.')
 
 export const requestActions = action<BookingActions>(({ state }) => {
   class RequestActions {
@@ -34,9 +35,9 @@ export const requestActions = action<BookingActions>(({ state }) => {
 
     async cancel({ code, phone }: Booking) {
       const ok = await popup.confirm({
-        title: '예약 신청을 취소할까요?',
-        description: '고른 시각이 다른 분에게 다시 열려요.',
-        confirmText: '신청 취소',
+        title: sampleSite ? '저장한 예약을 취소할까요?' : '예약 신청을 취소할까요?',
+        description: sampleSite ? '이 브라우저의 내역에 취소 상태가 남습니다.' : '다른 분이 이 시간을 예약할 수 있습니다.',
+        confirmText: sampleSite ? '예약 취소' : '신청 취소',
         cancelText: '그대로 두기',
         destructive: true,
       })

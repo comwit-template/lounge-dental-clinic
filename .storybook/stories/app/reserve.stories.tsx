@@ -41,7 +41,7 @@ export const Held: Story = {
   parameters: { nextjs: { navigation: { pathname: '/reserve', query: { day: near.day, at: clock(start) } } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click((await canvas.findAllByRole('button', { name: /에 끝나요/ }))[0])
-    await expect(await canvas.findByRole('heading', { name: '누가 오시나요?' })).toBeVisible()
+    await userEvent.click((await canvas.findAllByRole('button', { name: /종료 예상/ }))[0])
+    await expect(await canvas.findByRole('heading', { name: '예약자 정보' })).toBeVisible()
   },
 }
